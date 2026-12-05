@@ -3,8 +3,17 @@
 import numpy as np
 import pandas as pd
 
-from botone.combat import (ACTION_COLS, BUTTONS, SCREEN_H, SCREEN_W, STATE_COLS, _frame_actions, _lookup,
-                           aim_error, weapon_class)
+from botone.combat import (
+    ACTION_COLS,
+    BUTTONS,
+    SCREEN_H,
+    SCREEN_W,
+    STATE_COLS,
+    _frame_actions,
+    _lookup,
+    aim_error,
+    weapon_class,
+)
 
 # Was pro Frame gespeichert wird. Ziele = Aktion bis zum nächsten gespeicherten Frame.
 TARGETS = ["dyaw", "dpitch"] + BUTTONS
