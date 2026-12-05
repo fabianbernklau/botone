@@ -88,10 +88,10 @@ class Windows(torch.utils.data.Dataset):
             "full": torch.from_numpy(full),  # [T, H, W, 3] uint8
             "state": torch.tensor(self.state[i], dtype=torch.float32),
             "weapon": torch.tensor(self.weapon[i]),
-            "prev": torch.from_numpy(self.prev[i - 1]),  # Aktion, die zu Frame i geführt hat
+            "prev": torch.tensor(self.prev[i - 1]),  # Aktion, die zu Frame i geführt hat
             "yaw": torch.tensor(self.yaw_bin[i]), "pitch": torch.tensor(self.pitch_bin[i]),
-            "buttons": torch.from_numpy(self.buttons[i]),
-            "visible": torch.tensor(self.visible[i]), "err": torch.from_numpy(self.err[i]),
+            "buttons": torch.tensor(self.buttons[i]),
+            "visible": torch.tensor(self.visible[i]), "err": torch.tensor(self.err[i]),
         }
         if self.clips.crop is not None:
             out["crop"] = torch.from_numpy(np.array(self.clips.crop[f][r - self.seq + 1:r + 1]))
