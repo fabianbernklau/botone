@@ -83,7 +83,7 @@ class Windows(torch.utils.data.Dataset):
     def __getitem__(self, k):
         i = self.ends[k]
         f, r = self.file[i], self.row[i]
-        full = np.asarray(self.clips.full[f][r - self.seq + 1:r + 1])
+        full = np.array(self.clips.full[f][r - self.seq + 1:r + 1])  # Kopie: memmap ist schreibgeschützt
         out = {
             "full": torch.from_numpy(full),  # [T, H, W, 3] uint8
             "state": torch.tensor(self.state[i], dtype=torch.float32),
@@ -94,7 +94,7 @@ class Windows(torch.utils.data.Dataset):
             "visible": torch.tensor(self.visible[i]), "err": torch.from_numpy(self.err[i]),
         }
         if self.clips.crop is not None:
-            out["crop"] = torch.from_numpy(np.asarray(self.clips.crop[f][r - self.seq + 1:r + 1]))
+            out["crop"] = torch.from_numpy(np.array(self.clips.crop[f][r - self.seq + 1:r + 1]))
         return out
 
 
@@ -151,7 +151,7 @@ def losses(out, batch, aux_weight):
         "err": err,
     }
     total = parts["yaw"] + parts["pitch"] + 2 * parts["buttons"] + aux_weight * (parts["visible"] + parts["err"])
-    return total, {k: float(v) for k, v in parts.items()}
+    return total, {k: v.item() for k, v in parts.items()}
 
 
 @torch.no_grad()
