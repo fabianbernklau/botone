@@ -235,3 +235,6 @@ __marimo__/
 
 # Pinned upstream controller required by the older CS2 client.
 !/src/CounterStrike/renderer/csdm/libserver_14152.so
+
+# botone: lokale Trainingsdaten und Modelle
+/data/
