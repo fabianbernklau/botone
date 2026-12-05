@@ -330,7 +330,7 @@ class CounterStrikeDataset:
         rows = self.clips[self.clips.match_id.eq(match_id)]
         if rows.empty:
             raise ValueError(f"Match is outside the release selection: {match_id}")
-        return f"labels/{get_match_path(rows.iloc[0]['map'], match_id)}"
+        return f"labels/{get_match_path(rows.iloc[0]['map'], match_id).as_posix()}"
 
     def _local_file(self, filename):
         """Find a file locally or cache it from the pinned Hub revision."""
@@ -344,7 +344,7 @@ class CounterStrikeDataset:
         stop = row.frames if num_frames is None else start_frame + num_frames
         if not 0 <= start_frame < stop <= row.frames:
             raise ValueError(f"Annotation window is outside clip {sample_key}")
-        directory = get_match_path(row["map"], row.match_id)
+        directory = get_match_path(row["map"], row.match_id).as_posix()
         filters = [("frame_idx", ">=", start_frame), ("frame_idx", "<", stop)]
         if name == "boxes":
             path = self._local_file(f"annotations/{directory}/visibility.parquet")
